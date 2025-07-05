@@ -1,0 +1,13 @@
+目的
+本コードは、音声ファイルを文字起こしし、txtファイルに文字起こしした結果を保存するコードです。
+また、txtファイルは後に説明する絶対パスのフォルダに保存されるためそこは注意してください。
+
+実行方法
+一例
+python transcribe.py "/Users/nagase/Desktop/economicshistory/第４回.m4a"
+
+説明
+python transcribe.py で実行する際に"/Users/nagase/Desktop/economicshistory/第４回.m4a"
+のような絶対パスを指定してください。
+ちなみに、mp4では時間が結構かかるのでm4aに変換した方が楽であります。
+文字起こしの修復としてnotebooklmに落として要約させることで綺麗になります
