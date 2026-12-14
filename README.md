@@ -1,51 +1,23 @@
-# Movie Transcribe
+# 文字起こしツール（Python / Whisper）
 
-音声・動画ファイルから文字起こしを行うPythonスクリプトです。OpenAIのWhisperモデルを使用して、高精度な文字起こしを実行できます。
+音声・動画ファイルを OpenAI の Whisper で文字起こしし、テキストファイルに保存するコマンドラインツールです。大学の講義録音を復習用に文字にする目的で作りました。
 
-## 機能
+## できること
+- MP3・WAV・M4A・FLAC などの音声、MP4・MOV などの動画を文字起こし
+- 日本語を指定して認識（`language="ja"`）
+- 結果を元ファイルと同じ場所・同じ名前の `.txt` で保存
 
-- 音声ファイル（MP3, WAV, M4A, FLAC等）の文字起こし
-- 動画ファイル（MP4, AVI, MOV等）の音声部分の文字起こし
-- 日本語音声に最適化
-- 結果をテキストファイルとして保存
+## 使った技術
+- Python
+- openai-whisper（`base` モデル、CPU 実行のため `fp16=False`）
 
-## インストール
-
+## 動かし方
 ```bash
-pip install openai-whisper
-```
-
-## 使用方法
-
-```bash
+pip install openai-whisper   # ffmpeg も必要です
 python transcribe.py <ファイルパス>
+# 例: python transcribe.py ~/Desktop/lecture04.m4a
 ```
 
-### 使用例
-
-```bash
-# 音声ファイルの文字起こし
-python transcribe.py audio.mp3
-
-# 動画ファイルの文字起こし
-python transcribe.py video.mp4
-
-# 絶対パスでの指定
-python transcribe.py /path/to/audio.m4a
-```
-
-## 出力
-
-- 文字起こし結果がコンソールに表示されます
-- 結果は元のファイルと同じ場所に `.txt` ファイルとして保存されます
-- 例：`audio.mp3` → `audio.txt`
-
-## 注意事項
-
-- 初回実行時はWhisperモデルのダウンロードに時間がかかります
-- CPUでの実行を想定しています
-- より高精度が必要な場合は、スクリプト内のモデルサイズを変更できます
-
-## ライセンス
-
-MIT License
+## メモ
+- 動画は時間がかかるので、m4a に変換してから使うと速いです
+- 精度を上げたいときは `transcribe.py` のモデルを `small` や `medium` に変えられます
